@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lê Thị Thảo Vy — Portfolio Kinh tế</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #fdf7f4;
+    --bg-alt: #fbecea;
+    --surface: #fffdfc;
+    --line: #e7b9b6;
+    --rose: #c2626d;
+    --rose-dark: #a3434e;
+    --rose-soft: #eaacb2;
+    --gold: #ad8341;
+    --gold-dark: #8c6a2e;
+    --ink: #2a201d;
+    --ink-dim: #5f4a44;
+    --ink-faint: #9c8580;
+    --card-shadow: 0 10px 28px -18px rgba(190,110,110,0.35);
+    --radius: 3px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--rose-soft); color:var(--ink); }
+
+  h1,h2,h3{ font-family:'Playfair Display', serif; font-weight:600; letter-spacing:-0.01em; }
+  .eyebrow{
+    font-family:'DM Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--rose);
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:''; width:22px; height:1px; background:var(--gold);
+  }
+
+  /* soft growth-line motif — signature background */
+  .motif{
+    position:fixed; inset:0; z-index:0; pointer-events:none; opacity:0.55;
+  }
+  .motif svg{ width:100%; height:100%; }
+  .motif-dot{ fill:var(--rose-soft); opacity:0.55; }
+  .motif-line{ stroke:var(--rose-soft); stroke-width:1; opacity:0.35; fill:none; }
+
+  a{ color:inherit; text-decoration:none; }
+
+  /* nav */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 6vw;
+    background:linear-gradient(to bottom, rgba(253,247,244,0.94), rgba(253,247,244,0));
+    backdrop-filter:blur(2px);
+  }
+  .logo{
+    font-family:'Playfair Display', serif; font-weight:600; font-size:1.08rem;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo .mark{
+    width:11px; height:11px; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, var(--rose-soft), var(--rose));
+  }
+  .navlinks{ display:flex; gap:38px; font-family:'DM Mono', monospace; font-size:0.92rem; font-weight:500; letter-spacing:0.05em; text-transform:uppercase; }
+  .navlinks a{ color:var(--ink); transition:color .25s; position:relative; }
+  .navlinks a:hover, .navlinks a:focus-visible{ color:var(--rose-dark); }
+  .navlinks a::after{
+    content:''; position:absolute; left:0; bottom:-6px; height:2px; width:0;
+    background:var(--rose); transition:width .25s;
+  }
+  .navlinks a:hover::after{ width:100%; }
+
+  section{ position:relative; z-index:1; padding:120px 6vw 100px; }
+  .section-inner{ max-width:1120px; margin:0 auto; }
+  .section-head{ margin-bottom:56px; max-width:640px; }
+  .section-head h2{ font-size:clamp(1.8rem, 3.4vw, 2.6rem); margin-top:14px; }
+  .section-head h2 em{ font-style:italic; color:var(--rose); }
+  .section-head p{ color:var(--ink-dim); margin-top:16px; font-size:1rem; max-width:560px; }
+
+  /* HERO */
+  #summary-hero{ min-height:100vh; display:flex; align-items:center; padding-top:140px; }
+  .hero-grid{
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:60px; align-items:center; width:100%;
+  }
+  .hero-role{ font-family:'DM Mono', monospace; color:var(--gold); font-size:0.85rem; letter-spacing:0.04em; margin-top:18px;}
+  .hero-title{ font-size:clamp(2.6rem, 6vw, 4.6rem); line-height:1.05; margin-top:20px; font-family:'Playfair Display', serif; }
+  .hero-title .accent{ color:var(--rose); font-style:italic; font-weight:600; }
+  .hero-desc{ color:var(--ink-dim); max-width:520px; margin-top:26px; font-size:1.02rem; }
+  .hero-meta{ display:flex; gap:40px; margin-top:40px; font-family:'DM Mono', monospace; }
+  .hero-meta div span{ display:block; }
+  .hero-meta .val{ color:var(--ink); font-size:0.95rem; }
+  .hero-meta .lab{ color:var(--ink-faint); font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; margin-top:4px;}
+  .hero-scroll{ margin-top:56px; font-family:'DM Mono', monospace; font-size:0.75rem; color:var(--ink-faint); display:flex; align-items:center; gap:10px; }
+  .hero-scroll .bar{ width:1px; height:34px; background:linear-gradient(var(--rose), transparent); animation:scrollpulse 1.8s ease-in-out infinite; }
+  @keyframes scrollpulse{ 0%,100%{opacity:.3} 50%{opacity:1} }
+
+  .hero-portrait{ position:relative; }
+  .portrait-frame{
+    position:relative; padding:14px;
+    background:var(--surface);
+    border:1.5px solid var(--line);
+    border-radius:6px;
+    box-shadow:0 30px 60px -30px rgba(217,138,147,0.45);
+    transition:transform .3s;
+  }
+  .portrait-frame:hover{ transform:translateY(-6px); }
+  .portrait-frame::before{
+    content:''; position:absolute; top:-10px; left:-10px; width:60px; height:60px;
+    border-top:1.5px solid var(--gold); border-left:1.5px solid var(--gold);
+    border-radius:6px 0 0 0;
+  }
+  .portrait-frame::after{
+    content:''; position:absolute; bottom:-10px; right:-10px; width:60px; height:60px;
+    border-bottom:1.5px solid var(--rose); border-right:1.5px solid var(--rose);
+    border-radius:0 0 6px 0;
+  }
+  .portrait-frame img{ width:100%; display:block; filter:saturate(1.02) contrast(1.02); aspect-ratio:4/5; object-fit:cover; border-radius:3px; }
+  .portrait-caption{ font-family:'DM Mono', monospace; font-size:0.7rem; color:var(--ink-faint); margin-top:14px; display:flex; justify-content:space-between; letter-spacing:0.04em;}
+
+  /* ABOUT / interests */
+  #about{ background:var(--bg-alt); border-top:1.5px solid var(--line); border-bottom:1.5px solid var(--line); }
+  .about-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:70px; align-items:center; }
+  .about-img{ position:relative; }
+  .about-img img{ width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:8px; border:1.5px solid var(--line); box-shadow:var(--card-shadow); }
+  .interest-tags{ display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
+  .interest-tags span{
+    font-family:'DM Mono', monospace; font-size:0.75rem; padding:9px 18px;
+    background:var(--surface); border:1.5px solid var(--line); border-radius:999px; color:var(--ink-dim); letter-spacing:0.02em;
+    box-shadow:var(--card-shadow);
+    transition:border-color .25s, color .25s, transform .25s, box-shadow .25s;
+    display:inline-block;
+  }
+  .interest-tags span:hover{ border-color:var(--rose-dark); color:var(--rose-dark); transform:translateY(-4px); box-shadow:0 14px 28px -22px rgba(163,67,78,0.45); }
+  .about-text p{ color:var(--ink-dim); margin-top:18px; }
+  .about-text p strong{ color:var(--ink); font-weight:600; }
+
+  /* GOALS */
+  .goals-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:10px;}
+  .goal-card{ background:var(--surface); padding:34px 28px; border:1.5px solid var(--line); border-radius:10px; box-shadow:var(--card-shadow); transition:transform .25s, box-shadow .25s; }
+  .goal-card:hover{ transform:translateY(-4px); box-shadow:0 20px 40px -28px rgba(217,138,147,0.4); }
+  .goal-card .glyph{ color:var(--rose); font-size:1.3rem; }
+  .goal-card h3{ font-size:1.05rem; margin-top:16px; font-weight:600; transition:color .25s; }
+  .goal-card:hover h3{ color:var(--rose-dark); }
+  .goal-card p{ color:var(--ink-dim); font-size:0.92rem; margin-top:10px; }
+
+  .focus-row{
+    margin-top:70px; display:flex; flex-wrap:wrap; gap:12px;
+  }
+  .focus-row .focus-item{
+    flex:1; min-width:160px; padding:18px 22px; background:var(--surface); border:1.5px solid var(--line); border-radius:999px;
+    font-family:'DM Mono', monospace; font-size:0.82rem; color:var(--ink-dim);
+    display:flex; align-items:center; gap:10px; justify-content:center;
+    box-shadow:var(--card-shadow);
+    transition:transform .25s, box-shadow .25s, border-color .25s;
+  }
+  .focus-row .focus-item:hover{ transform:translateY(-4px); box-shadow:0 16px 32px -24px rgba(163,67,78,0.4); border-color:var(--rose-dark); color:var(--ink); }
+  .focus-item .n{ color:var(--rose); transition:color .25s; }
+  .focus-row .focus-item:hover .n{ color:var(--rose-dark); }
+
+  .why-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px; align-items:start; margin-top:90px; }
+  .why-list{ display:flex; flex-direction:column; gap:0; }
+  .why-item{ display:flex; gap:22px; padding:24px 0; border-bottom:1.5px solid var(--line); transition:transform .25s; }
+  .why-item:hover{ transform:translateY(-3px); }
+  .why-item:first-child{ border-top:1.5px solid var(--line); }
+  .why-item .idx{ font-family:'Playfair Display', serif; font-style:italic; color:var(--gold); font-size:1.6rem; min-width:34px; }
+  .why-item h4{ font-family:'Manrope', sans-serif; font-weight:700; font-size:0.98rem; transition:color .25s; }
+  .why-item:hover h4{ color:var(--rose-dark); }
+  .why-item p{ color:var(--ink-dim); font-size:0.9rem; margin-top:6px; }
+  .why-img img{ width:100%; border-radius:10px; border:1.5px solid var(--line); box-shadow:var(--card-shadow); }
+
+  /* PROJECTS */
+  #projects{ background:var(--bg-alt); border-top:1.5px solid var(--line); border-bottom:1.5px solid var(--line); }
+  .project-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+  .project-card{
+    background:var(--surface); padding:36px 32px; display:flex; flex-direction:column; gap:14px;
+    border:1.5px solid var(--line); border-radius:12px; box-shadow:var(--card-shadow);
+    transition:transform .25s, box-shadow .25s;
+  }
+  .project-card:hover{ transform:translateY(-4px); box-shadow:0 24px 48px -30px rgba(201,168,106,0.4); }
+  .project-num{ font-family:'DM Mono', monospace; color:var(--ink-faint); font-size:0.78rem; letter-spacing:0.08em; }
+  .project-card h3{ font-size:1.15rem; font-weight:600; transition:color .25s; }
+  .project-card:hover h3{ color:var(--rose-dark); }
+  .project-card p{ color:var(--ink-dim); font-size:0.9rem; flex-grow:1; }
+  .project-link{ font-family:'DM Mono', monospace; font-size:0.78rem; color:var(--rose); display:inline-flex; align-items:center; gap:6px; transition:color .25s; }
+  .project-link .arrow{ transition:transform .25s; }
+  .project-card:hover .project-link{ color:var(--rose-dark); }
+  .project-card:hover .project-link .arrow{ transform:translateX(5px); }
+
+  /* SUMMARY / experience */
+  .exp-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:10px; }
+  .exp-card{ border-left:3px solid var(--rose); padding-left:24px; transition:transform .25s; }
+  .exp-card:hover{ transform:translateY(-4px); }
+  .exp-card .n{ font-family:'Playfair Display', serif; font-style:italic; color:var(--rose); font-size:1.5rem; }
+  .exp-card h3{ font-size:1.05rem; margin-top:12px; transition:color .25s; }
+  .exp-card:hover h3{ color:var(--rose-dark); }
+  .exp-card p{ color:var(--ink-dim); font-size:0.9rem; margin-top:8px; }
+
+  .skills-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:90px; }
+  .skill-card{ background:var(--surface); padding:30px 26px; border:1.5px solid var(--line); border-radius:10px; box-shadow:var(--card-shadow); transition:transform .25s, box-shadow .25s; }
+  .skill-card:hover{ transform:translateY(-4px); box-shadow:0 20px 40px -28px rgba(217,138,147,0.4); }
+  .skill-card .n{ font-family:'DM Mono', monospace; color:var(--ink-faint); font-size:0.78rem; }
+  .skill-card h3{ font-size:1rem; margin-top:12px; font-weight:600; transition:color .25s; }
+  .skill-card:hover h3{ color:var(--rose-dark); }
+  .skill-card p{ color:var(--ink-dim); font-size:0.88rem; margin-top:8px; }
+
+  .challenge-row{ margin-top:90px; }
+  .challenge-item{ display:grid; grid-template-columns:80px 1fr; gap:26px; padding:28px 0; border-top:1.5px solid var(--line); transition:transform .25s; }
+  .challenge-item:hover{ transform:translateY(-3px); }
+  .challenge-item:last-child{ border-bottom:1.5px solid var(--line); }
+  .challenge-item .n{ font-family:'Playfair Display', serif; font-style:italic; color:var(--gold); font-size:1.4rem; }
+  .challenge-item h3{ font-size:1.02rem; font-weight:600; transition:color .25s; }
+  .challenge-item:hover h3{ color:var(--rose-dark); }
+  .challenge-item p{ color:var(--ink-dim); font-size:0.9rem; margin-top:6px; max-width:640px; }
+
+  /* CONTACT */
+  #contact{ background:var(--bg-alt); border-top:1.5px solid var(--line); }
+  .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; }
+  .contact-list dt{ font-family:'DM Mono', monospace; font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-faint); margin-top:22px; }
+  .contact-list dt:first-child{ margin-top:0; }
+  .contact-list dd{ font-size:1.05rem; margin-top:6px; }
+  .contact-list dd a{ border-bottom:1px solid var(--line); }
+  .contact-list dd a:hover{ border-color:var(--rose-dark); color:var(--rose-dark); }
+
+  .thanks-box{ background:var(--surface); border:1.5px solid var(--line); border-radius:12px; padding:36px; position:relative; box-shadow:var(--card-shadow); transition:transform .25s, box-shadow .25s; }
+  .thanks-box:hover{ transform:translateY(-4px); box-shadow:0 24px 48px -30px rgba(217,138,147,0.4); }
+  .thanks-box img{ width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:8px; }
+  .thanks-box p{ color:var(--ink-dim); font-size:0.92rem; margin-top:20px; }
+
+  footer{ text-align:center; padding:36px 6vw; font-family:'DM Mono', monospace; font-size:0.72rem; color:var(--ink-faint); border-top:1px solid var(--line); }
+
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (max-width:860px){
+    .hero-grid, .about-grid, .why-grid, .contact-grid{ grid-template-columns:1fr; }
+    .goals-grid, .project-grid, .exp-row, .skills-grid{ grid-template-columns:1fr; }
+    .navlinks{ display:none; }
+    section{ padding:90px 6vw 70px; }
+    .hero-portrait{ order:-1; max-width:280px; }
+    .focus-row{ flex-direction:column; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+    .reveal{ opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="motif">
+  <svg viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <pattern id="growthPattern" width="200" height="160" patternUnits="userSpaceOnUse">
+        <path class="motif-line" d="M0,140 C40,120 60,150 90,110 C120,70 150,90 200,30"></path>
+        <circle class="motif-dot" cx="0" cy="140" r="2.2"></circle>
+        <circle class="motif-dot" cx="90" cy="110" r="2.2"></circle>
+        <circle class="motif-dot" cx="200" cy="30" r="2.2"></circle>
+      </pattern>
+    </defs>
+    <rect width="1200" height="1200" fill="url(#growthPattern)"></rect>
+  </svg>
+</div>
+
+<nav>
+  <div class="logo"><span class="mark"></span> Thảo Vy</div>
+  <div class="navlinks">
+    <a href="#about">Giới thiệu</a>
+    <a href="#goals">Mục tiêu</a>
+    <a href="#projects">Dự án</a>
+    <a href="#summary">Tổng kết</a>
+    <a href="#contact">Liên hệ</a>
+  </div>
+</nav>
+
+<section id="summary-hero">
+  <div class="section-inner hero-grid">
+    <div>
+      <div class="eyebrow">Portfolio cá nhân — mssv 25050825</div>
+      <div class="hero-role">Sinh viên Kinh tế Phát triển, Trường Đại học Kinh tế — VNU</div>
+      <h1 class="hero-title"><span class="accent">Lê Thị Thảo Vy</span></h1>
+      <p class="hero-desc">Portfolio này là nơi lưu giữ quá trình học tập và rèn luyện kỹ năng số, ứng dụng trí tuệ nhân tạo vào quá trình học tập, đặc biệt là trong lĩnh vực Kinh tế — cuốn nhật ký thành tựu, kinh nghiệm và định hướng nghề nghiệp trong hành trình phát triển bản thân.</p>
+      <div class="hero-meta">
+        <div><span class="val">25050825</span><span class="lab">Mã sinh viên</span></div>
+        <div><span class="val">Kinh tế Phát triển</span><span class="lab">Chuyên ngành</span></div>
+        <div><span class="val">ĐH Kinh tế, VNU</span><span class="lab">Đơn vị đào tạo</span></div>
+      </div>
+      <div class="hero-scroll"><span class="bar"></span> LƯỚT ĐỂ KHÁM PHÁ</div>
+    </div>
+    <div class="hero-portrait reveal">
+      <div class="portrait-frame">
+        <img src="avatar.jpg" alt="Ảnh đại diện Lê Thị Thảo Vy">
+      </div>
+      <div class="portrait-caption"><span>L.T.T.Vy — 2026</span><span>Kinh tế / AI</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-inner about-grid">
+    <div class="about-img reveal">
+      <img src="https://images.pexels.com/photos/821652/pexels-photo-821652.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Sở thích của Thảo Vy: nhiếp ảnh và nghệ thuật">
+    </div>
+    <div class="about-text reveal">
+      <div class="eyebrow">Giới thiệu</div>
+      <h2 style="color:var(--rose); font-style:italic;">Sở thích &amp; cảm hứng</h2>
+      <p>Ngoài thời gian học tập, em thích xem phim, nghe nhạc, chụp ảnh và tìm hiểu về hội họa, thiết kế. Những sở thích này giúp em thư giãn, nuôi dưỡng sự sáng tạo và phát triển tư duy thẩm mỹ.</p>
+      <p>Bên cạnh đó, em cũng yêu thích công nghệ và luôn hứng thú với việc khám phá các xu hướng, công cụ mới để không ngừng học hỏi và phát triển bản thân.</p>
+      <div class="interest-tags">
+        <span>Xem phim</span>
+        <span>Nghe nhạc</span>
+        <span>Chụp ảnh</span>
+        <span>Hội họa</span>
+        <span>Thiết kế</span>
+        <span>Công nghệ</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="goals">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div class="eyebrow">Định hướng &amp; học tập</div>
+      <h2 style="color:var(--rose); font-style:italic;">Mục tiêu phát triển</h2>
+      <p>Không ngừng học hỏi và nâng cao năng lực chuyên môn trong lĩnh vực Kinh tế Phát triển, hướng tới làm chủ kiến thức nền tảng, kỹ năng phân tích và tư duy đổi mới sáng tạo.</p>
+    </div>
+
+    <div class="goals-grid reveal">
+      <div class="goal-card">
+        <div class="glyph">✦</div>
+        <h3>Ngoại ngữ &amp; hội nhập</h3>
+        <p>Nâng cao trình độ tiếng Anh, mở rộng cơ hội học tập và làm việc trong môi trường quốc tế.</p>
+      </div>
+      <div class="goal-card">
+        <div class="glyph">✦</div>
+        <h3>Chuyên môn vững chắc</h3>
+        <p>Xây dựng nền tảng vững chắc về kiến thức kinh tế và tư duy phân tích.</p>
+      </div>
+      <div class="goal-card">
+        <div class="glyph">✦</div>
+        <h3>Phát triển bản thân</h3>
+        <p>Không ngừng học hỏi để hoàn thiện kiến thức và kỹ năng.</p>
+      </div>
+    </div>
+
+    <div class="focus-row reveal">
+      <div class="focus-item"><span class="n">01</span> Kiến thức kinh tế</div>
+      <div class="focus-item"><span class="n">02</span> Phân tích &amp; sáng tạo</div>
+      <div class="focus-item"><span class="n">03</span> Tiếng Anh chuyên ngành</div>
+      <div class="focus-item"><span class="n">04</span> Hội nhập quốc tế</div>
+      <div class="focus-item"><span class="n">05</span> Phát triển bản thân</div>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-img reveal">
+        <img src="https://datnguyent968-ctrl.github.io/portfolio_nguyen_trong_dat/assets/ai.jpg" alt="Minh họa mục tiêu Portfolio">
+      </div>
+      <div class="reveal">
+        <div class="eyebrow">Lý do xây dựng</div>
+        <h2 style="margin-top:14px;">Mục tiêu <em>portfolio</em></h2>
+        <p style="color:var(--ink-dim); margin-top:14px; max-width:520px;">Portfolio xây dựng nhằm tổng hợp kết quả học tập trong môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo, thể hiện quá trình phát triển kỹ năng số, khả năng ứng dụng AI và kinh nghiệm tích lũy được.</p>
+        <div class="why-list" style="margin-top:26px;">
+          <div class="why-item">
+            <div class="idx">1</div>
+            <div><h4>Tổng hợp sản phẩm học tập</h4><p>Lưu trữ và trình bày các bài tập, dự án và sản phẩm đã hoàn thành.</p></div>
+          </div>
+          <div class="why-item">
+            <div class="idx">2</div>
+            <div><h4>Thể hiện kỹ năng công nghệ số và AI</h4><p>Minh chứng khả năng sử dụng công cụ số và ứng dụng trí tuệ nhân tạo.</p></div>
+          </div>
+          <div class="why-item">
+            <div class="idx">3</div>
+            <div><h4>Theo dõi quá trình phát triển</h4><p>Quan sát sự tiến bộ của bản thân qua từng giai đoạn học tập và thực hành.</p></div>
+          </div>
+          <div class="why-item">
+            <div class="idx">4</div>
+            <div><h4>Xây dựng hồ sơ năng lực cá nhân</h4><p>Tạo một portfolio trực tuyến phục vụ học tập và định hướng nghề nghiệp.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div class="eyebrow">Dự án học tập</div>
+      <h2>Sáu bài thực hành <em>công nghệ số</em></h2>
+      <p>Tổng hợp các bài tập trong môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo, từ quản lý dữ liệu đến an toàn học thuật trong môi trường số.</p>
+    </div>
+    <div class="project-grid reveal">
+      <a class="project-card" href="bai-1.pdf" target="_blank" rel="noopener">
+        <div class="project-num">BÀI 01</div>
+        <h3>Quản lý tệp &amp; thư mục trên Windows</h3>
+        <p>Thực hành 12 thao tác với File Explorer: tạo thư mục/tệp, đổi tên, sao chép, di chuyển, xóa và khôi phục từ Thùng rác — rèn kỹ năng sắp xếp dữ liệu cá nhân khoa học, logic.</p>
+        <span class="project-link">Xem bài tập 1 <span class="arrow">→</span></span>
+      </a>
+      <a class="project-card" href="bai-2.pdf" target="_blank" rel="noopener">
+        <div class="project-num">BÀI 02</div>
+        <h3>Khai thác dữ liệu &amp; thông tin</h3>
+        <p>Tìm kiếm tài liệu học thuật từ nguồn uy tín như Google Scholar; đánh giá độ tin cậy nguồn tin theo tác giả, đơn vị xuất bản, phương pháp nghiên cứu.</p>
+        <span class="project-link">Xem bài tập 2 <span class="arrow">→</span></span>
+      </a>
+      <a class="project-card" href="bai-3.pdf" target="_blank" rel="noopener">
+        <div class="project-num">BÀI 03</div>
+        <h3>Tổng quan về trí tuệ nhân tạo</h3>
+        <p>Viết câu lệnh khai thác hiệu quả công cụ AI như ChatGPT, Claude Code; so sánh các cấp độ câu lệnh để rút ra nguyên tắc dùng AI hiệu quả hơn.</p>
+        <span class="project-link">Xem bài tập 3 <span class="arrow">→</span></span>
+      </a>
+      <a class="project-card" href="bai-4.pdf" target="_blank" rel="noopener">
+        <div class="project-num">BÀI 04</div>
+        <h3>Giao tiếp &amp; hợp tác trong môi trường số</h3>
+        <p>Thành thạo Trello, Google Docs, Drive, Teams; tự quản lý nhiệm vụ cá nhân, đóng góp nội dung, lưu trữ tệp và giao tiếp chủ động trong nhóm.</p>
+        <span class="project-link">Xem bài tập 4 <span class="arrow">→</span></span>
+      </a>
+      <a class="project-card" href="bai-5.pdf" target="_blank" rel="noopener">
+        <div class="project-num">BÀI 05</div>
+        <h3>Sáng tạo nội dung số</h3>
+        <p>Sử dụng công cụ AI tạo sinh như ChatGPT, DALL·E, Canva AI; kết hợp đầu ra của AI với ý tưởng cá nhân để tạo sản phẩm hoàn chỉnh, sáng tạo.</p>
+        <span class="project-link">Xem bài tập 5 <span class="arrow">→</span></span>
+      </a>
+      <a class="project-card" href="bai-6.pdf" target="_blank" rel="noopener">
+        <div class="project-num">BÀI 06</div>
+        <h3>An toàn &amp; liêm chính học thuật</h3>
+        <p>Nâng cao nhận thức đạo đức khi dùng AI trong học thuật, ranh giới hỗ trợ và gian lận, sở hữu trí tuệ; xây dựng nguyên tắc cá nhân minh bạch, trung thực.</p>
+        <span class="project-link">Xem bài tập 6 <span class="arrow">→</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="summary">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div class="eyebrow">Tổng kết</div>
+      <h2>Trải nghiệm &amp; <em>cảm nhận</em></h2>
+    </div>
+    <div class="exp-row reveal">
+      <div class="exp-card">
+        <div class="n">01</div>
+        <h3>Chủ động học tập</h3>
+        <p>Tự tìm kiếm tài liệu, xây dựng kế hoạch và hoàn thành các nhiệm vụ học tập hiệu quả hơn.</p>
+      </div>
+      <div class="exp-card">
+        <div class="n">02</div>
+        <h3>Tư duy trình bày</h3>
+        <p>Rèn luyện khả năng sắp xếp nội dung, thiết kế bố cục và truyền đạt thông tin trực quan.</p>
+      </div>
+      <div class="exp-card">
+        <div class="n">03</div>
+        <h3>Phát triển bản thân</h3>
+        <p>Tăng sự tự tin trong việc ứng dụng công nghệ số và các công cụ hỗ trợ học tập hiện đại.</p>
+      </div>
+    </div>
+
+    <div class="section-head reveal" style="margin-top:100px;">
+      <div class="eyebrow">Kiến thức &amp; kỹ năng</div>
+      <h2>Những kỹ năng đã <em>áp dụng</em></h2>
+      <p>Được rèn luyện xuyên suốt quá trình học tập và hoàn thiện các bài dự án.</p>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-card"><div class="n">01</div><h3>Kỹ năng số</h3><p>Tìm kiếm, đánh giá và sử dụng nguồn thông tin đáng tin cậy phục vụ học tập.</p></div>
+      <div class="skill-card"><div class="n">02</div><h3>Trí tuệ nhân tạo</h3><p>Sử dụng AI để hỗ trợ gợi ý ý tưởng, viết prompt và cải thiện sản phẩm.</p></div>
+      <div class="skill-card"><div class="n">03</div><h3>Làm việc nhóm</h3><p>Biết sử dụng công cụ trực tuyến để phối hợp, phân công và theo dõi tiến độ.</p></div>
+      <div class="skill-card"><div class="n">04</div><h3>Quản lý dữ liệu</h3><p>Sắp xếp tệp, thư mục, hình ảnh và tài liệu một cách khoa học, dễ truy cập.</p></div>
+      <div class="skill-card"><div class="n">05</div><h3>Tự học &amp; nghiên cứu</h3><p>Khả năng tìm, đọc tài liệu chuyên ngành và cập nhật xu hướng mới liên tục.</p></div>
+      <div class="skill-card"><div class="n">06</div><h3>Sáng tạo nội dung</h3><p>Trình bày thông tin bằng hình ảnh, bố cục và màu sắc phù hợp với người xem.</p></div>
+    </div>
+
+    <div class="challenge-row reveal">
+      <div class="eyebrow">Điểm tâm đắc &amp; thách thức</div>
+      <div class="challenge-item">
+        <div class="n">01</div>
+        <div><h3>Xây dựng portfolio cá nhân</h3><p>Tâm đắc nhất là tạo được không gian lưu trữ và giới thiệu thành quả học tập một cách chuyên nghiệp.</p></div>
+      </div>
+      <div class="challenge-item">
+        <div class="n">02</div>
+        <div><h3>Tối ưu giao diện</h3><p>Gặp nhiều khó khăn trong việc căn chỉnh bố cục, màu sắc và trải nghiệm người dùng trên website.</p></div>
+      </div>
+      <div class="challenge-item">
+        <div class="n">03</div>
+        <div><h3>Hoàn thiện nội dung</h3><p>Cần nhiều thời gian để chọn lọc thông tin, chỉnh sửa nội dung và đảm bảo tính thống nhất của toàn bộ portfolio.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-inner contact-grid">
+    <div class="reveal">
+      <div class="eyebrow">Liên hệ</div>
+      <h2 style="margin-top:14px;">Kết nối với <em>em</em></h2>
+      <dl class="contact-list">
+        <dt>Mã sinh viên</dt><dd>25050825</dd>
+        <dt>Ngành học</dt><dd>Kinh tế Phát triển</dd>
+        <dt>Trường</dt><dd>Trường Đại học Kinh tế — ĐHQGHN</dd>
+        <dt>Email</dt><dd><a href="mailto:25050825@vnu.edu.vn">25050825@vnu.edu.vn</a></dd>
+        <dt>Số điện thoại</dt><dd><a href="tel:0972074420">0972 074 420</a></dd>
+        <dt>Địa chỉ</dt><dd>144 Xuân Thủy, Cầu Giấy, Hà Nội</dd>
+      </dl>
+    </div>
+    <div class="thanks-box reveal">
+      <img src="https://datnguyent968-ctrl.github.io/portfolio_nguyen_trong_dat/assets/thankyou.jpg" alt="Cảm ơn đã theo dõi">
+      <h3 style="margin-top:20px;">Cảm ơn đã <em style="color:var(--rose); font-style:italic;">theo dõi!</em></h3>
+      <p>Em xin chân thành cảm ơn thầy cô và các bạn đã dành thời gian xem portfolio này — nơi tổng hợp kết quả học tập, kỹ năng số và quá trình phát triển trong môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo.</p>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Lê Thị Thảo Vy — Digital Portfolio · Kinh tế Phát triển, ĐH Kinh tế VNU</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
